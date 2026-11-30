@@ -58,7 +58,7 @@ frase1 = "amo la nword"
 if busca not in frase1:
     print(f"{busca} si esta en la frase")
 else:
-    print(f"{busca} NO esta en la frase")
+    print(busca, "NO esta en la frase")
 
 #Bucles
 nombre = "netanyahu"

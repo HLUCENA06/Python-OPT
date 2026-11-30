@@ -1,0 +1,165 @@
+
+SERVIDORES = [
+    {
+        "id": 101, "nombre": "web-01", "ip": "192.0.2.10", "rol": "web",
+        "estado": "encendido", "cpu": 42, "ram": 55,
+        "servicios": {"ssh": "activo", "nginx": "activo"},
+    },
+    {
+        "id": 102, "nombre": "web-02", "ip": "192.0.2.11", "rol": "web",
+        "estado": "encendido", "cpu": 91, "ram": 82,
+        "servicios": {"ssh": "activo", "nginx": "activo"},
+    },
+    {
+        "id": 103, "nombre": "db-01", "ip": "192.0.2.20", "rol": "bd",
+        "estado": "encendido", "cpu": 76, "ram": 94,
+        "servicios": {"ssh": "activo", "mariadb": "activo"},
+    },
+    {
+        "id": 104, "nombre": "db-02", "ip": "192.0.2.21", "rol": "bd",
+        "estado": "apagado", "cpu": 22, "ram": 63,
+        "servicios": {"ssh": "activo", "mariadb": "inactivo"},
+    },
+    {
+        "id": 105, "nombre": "dns-01", "ip": "192.0.2.30", "rol": "dns",
+        "estado": "encendido", "cpu": 18, "ram": 27,
+        "servicios": {"ssh": "activo", "bind9": "activo"},
+    },
+    {
+        "id": 106, "nombre": "backup-01", "ip": "192.0.2.40", "rol": "copias",
+        "estado": "encendido", "cpu": 88, "ram": 92,
+        "servicios": {"ssh": "activo", "rsync": "inactivo"},
+    },
+    {
+        "id": 107, "nombre": "proxy-01", "ip": "192.0.2.50", "rol": "proxy",
+        "estado": "apagado", "cpu": 39, "ram": 44,
+        "servicios": {"ssh": "activo", "squid": "activo"},
+    },
+    {
+        "id": 108, "nombre": "monitor-01", "ip": "192.0.2.60", "rol": "monitorizacion",
+        "estado": "encendido", "cpu": 67, "ram": 72,
+        "servicios": {"ssh": "inactivo", "prometheus": "activo"},
+    },
+]
+
+LISTAUNO = [
+    {
+        "id": 101, "nombre": "web-01", "ip": "192.0.2.10", "rol": "web",
+        "estado": "encendido", "cpu": 42, "ram": 55,
+        "servicios": {"ssh": "activo", "nginx": "activo"},
+    }
+]
+
+# Apartado 1. Mostrar inventario
+# Objetivo: recorrer una lista de diccionarios y mostrar resultados formateados.
+# Implementa la función sugerida:
+# def mostrar_inventario(servidores):
+#     """Muestra la información básica de los servidores recibidos."""
+# Requisitos:
+# Muestra, al menos, el ID, el nombre, el rol, el estado, el porcentaje de CPU y el de RAM.
+# Recorre la lista recibida por parámetro: no accedas directamente a SERVIDORES dentro de esta función.
+# Si la lista está vacía, muestra un mensaje explicativo en lugar de una tabla vacía.
+# Utiliza f-strings para mejorar la presentación.
+# La función también debe funcionar con una lista que contenga un solo equipo.
+
+# Apartado 2. Búsqueda
+# Objetivo: usar bucles, condicionales, funciones y listas nuevas.
+# Implementa estas funciones:
+# def buscar_por_id(servidores, identificador):
+#     """Devuelve el diccionario correspondiente o None si no existe."""
+# Requisitos:
+# Buscar por ID debe devolver el servidor encontrado y None si no existe.
+# Presenta las coincidencias reutilizando mostrar_inventario().
+
+# Apartado 3. Filtrado
+# Implementa esta función:
+# def filtrar_por_estado(servidores, estado):
+#     """Devuelve una lista con los servidores del estado indicado."""
+# def filtrar_por_rol(servidores, rol):
+#     """Devuelve una lista con los servidores del rol indicado."""
+# Requisitos:
+# El filtro debe devolver una lista nueva y no deben borra datos del inventario original.
+# Si no hay coincidencias, la lista resultante será [].
+# Presenta las coincidencias reutilizando mostrar_inventario().
+
+# Apartado 4. Estadísticas
+# Implementa:
+# def calcular_resumen(servidores):
+#     """Devuelve un diccionario con las estadísticas globales."""
+# def mostrar_resumen(servidores):
+#     """Presenta las estadísticas de forma legible."""
+# El diccionario que devuelve calcular_resumen() debe contener estas claves:
+# Clave	Cálculo
+# total	Número de servidores
+# encendidos	Número de servidores encendidos
+# apagados	Número de servidores apagados
+# disponibilidad	(encendidos / total) * 100
+# Condición importante: si no hay servidores o ninguno está encendido, no debe producirse una división por cero. En tal caso, el indicador que no se pueda calcular tomará el valor 0.0 en esta práctica.
+
+# Apartado 5. Amplia Estadísticas
+# Amplia las funciones :
+# def calcular_resumen(servidores):
+#     """Devuelve un diccionario con las estadísticas globales."""
+# def mostrar_resumen(servidores):
+#     """Presenta las estadísticas de forma legible."""
+# Para que el diccionario que devuelve calcular_resumen() añada a los valores anteriores el uso de cpu y RAM:
+# Clave	Cálculo
+# total	Número de servidores
+# encendidos	Número de servidores encendidos
+# apagados	Número de servidores apagados
+# disponibilidad	(encendidos / total) * 100
+# cpu_media	Media de CPU solo de servidores encendidos
+# ram_media	Media de RAM solo de servidores encendidos
+# Condición importante: si no hay servidores o ninguno está encendido, no debe producirse una división por cero. En tal caso, el indicador que no se pueda calcular tomará el valor 0.0 en esta práctica.
+
+# Apartado 6. diccionarios anidados
+# Objetivo: trabajar con valores almacenados en diccionarios dentro de otros diccionarios.
+# Implementa:
+# def mostrar_servicios(servidor):
+#     """Muestra los servicios y su estado en un servidor."""
+# def mostrar_servicios_empresa(servidores):
+#     """Muestra los servicios y su estado de todos los servidores."""
+# def contar_servicios_inactivos(servidores):
+#     """Cuenta servicios inactivos en servidores encendidos.
+#        y lo devuelve comoo resultado"""
+# Requisitos:
+# Tenga en cuenta que los equipos tienen distintos programas instalados.
+# Cuenta los servicios marcados como inactivo, pero solo si su servidor está encendido.
+# Comprobación: inicialmente hay 2 servicios inactivos en servidores encendidos: rsync en backup-01 y ssh en monitor-01. El servicio mariadb de db-02 no se cuenta porque el servidor está apagado.
+
+# Apartado 7. Modificar Estados
+# def cambiar_estado(servidores, identificador, nuevo_estado):
+#     """Simula un cambio entre 'encendido' y 'apagado'."""
+# def cambiar_servicio(servidores, identificador, nombre_servicio, nuevo_estado):
+#     """Simula un cambio entre 'activo' e 'inactivo'."""
+# Cambiar el estado del servidor
+# Los únicos nuevos estados permitidos son encendido y apagado.
+# Si se recibe un estado distinto se genera una excepción del tipo ValueError("Estado de servidor no válido.")
+# Si el identificador no existe se genera una excepción del tipo ValueError("No existe un servidor con ese ID.")
+# Cambiar el estado de un servicio
+# Solo se permiten servicios ya registrados en el equipo indicado.
+# Solo puede modificarse un servicio si su servidor está encendido.
+# Acepta exclusivamente activo o inactivo.
+# Rechaza IDs, nombres de servicio o estados incorrectos mediante ValueError.
+# Manejar las excepciones
+# Cuando se llame a las funciones anteriores debe usar try / except ValueError para informar del problema y seguir trabajando. Evite que una entrada incorrecta cierre toda la aplicación.
+
+# Apartado 8. Menú e integración
+# Objetivo: integrar las funciones creadas en un programa con interacción por teclado.
+# Al terminar, el programa debe mostrar un menú equivalente a este:
+# === CONSOLA DE INVENTARIO LINUX ===
+# 1. Ver inventario
+# 2. Buscar servidor por ID
+# 3. Filtrar por rol
+# 4. Resumen de la infraestructura
+# 5. Ver servicios de un servidor
+# 6. Cambiar estado de un servidor
+# 7. Cambiar estado de un servicio
+# 0. Salir
+# Elige una opción:
+# Requisitos:
+# Presenta el menú hasta que se elija 0.
+# Cada opción llama a funciones de apartados anteriores: no dupliques su lógica dentro del menú.
+# Informa de opciones desconocidas y de entradas inválidas; después, vuelve a mostrar el menú.
+# El programa arranca desde un bloque if __name__ == "__main__":.
+# Al salir recuerda que los cambios no se conservan tras reiniciar el script.
