@@ -320,6 +320,43 @@ print(f"Servicios inactivos en equipos encendidos: {total_inactivos}")
 # Rechaza IDs, nombres de servicio o estados incorrectos mediante ValueError.
 # Manejar las excepciones
 # Cuando se llame a las funciones anteriores debe usar try / except ValueError para informar del problema y seguir trabajando. Evite que una entrada incorrecta cierre toda la aplicación.
+def cambiar_estado(servidores, identificador, nuevo_estado):
+    #Primero comprueba que los parametros son correctos
+    if nuevo_estado != "encendido" and nuevo_estado != "apagado":
+        raise ValueError("Estado no valido") #Si sale este error, para prevenir que explote sale este mensaje
+    servidor = buscar_por_id(servidores, identificador)
+    if servidor is None:
+        raise ValueError("No existe un servidor con ese ID")
+    servidor['estado'] = nuevo_estado
+
+def cambiar_servicio(servidores, identificador, nombre_servicio, nuevo_estado):
+    if nuevo_estado != "activo" and nuevo_estado != "inactivo":
+        raise ValueError("Estado de servicio no valido")
+    servidor = buscar_por_id(servidores, identificador)
+    if servidor is None:
+        raise ValueError("No existe un servidor con ese ID")
+    if servidor['estado'] != "encendido":
+        raise ValueError("No se puede modificar un servidor apagado")
+    if nombre_servicio not in servidor['servicios']:
+        raise ValueError("El servicio no esta registrado")
+    servidor["servicios"][nombre_servicio] = nuevo_estado
+try:
+    cambiar_estado(SERVIDORES, 104, "encendido")
+    print("Estado del servidor 104 cambiado correctamente.")
+except ValueError as error:
+   print(f"Error: {error}")
+
+try:
+    cambiar_estado(SERVIDORES, 999, "encendido")  # ID que no existe
+except ValueError as error: #Sin try / except en este caso, el archivo funcionaria pero no se haria ninguna referencia al error de este caso
+    print(f"Error: {error}")
+
+try:
+    cambiar_servicio(SERVIDORES, 105, "rsync", "activo")
+    print("Servicio rsync del servidor 105 activado.")
+except ValueError as error:
+    print(f"Error: {error}")
+
 
 # Apartado 8. Menú e integración
 # Objetivo: integrar las funciones creadas en un programa con interacción por teclado.
@@ -340,3 +377,80 @@ print(f"Servicios inactivos en equipos encendidos: {total_inactivos}")
 # Informa de opciones desconocidas y de entradas inválidas; después, vuelve a mostrar el menú.
 # El programa arranca desde un bloque if __name__ == "__main__":.
 # Al salir recuerda que los cambios no se conservan tras reiniciar el script.
+def ejecutar_menu(servidores): #ejecuta un menu acerca del servidor escrito en el parametro
+    while True: #Crea un bucle que se repite todo el rato
+        print("\n=== CONSOLA DE INVENTARIO LINUX ===")
+        print("1. Ver inventario")
+        print("2. Buscar servidor por ID")
+        print("3. Filtrar por rol")
+        print("4. Resumen de la infraestructura")
+        print("5. Ver servicios de un servidor")
+        print("6. Cambiar estado de un servidor")
+        print("7. Cambiar estado de un servicio")
+        print("0. Salir")
+
+        opcion = input("Eligue una opcion: ")
+
+        if opcion == "1":
+            mostrar_inventario(servidores)
+
+        elif opcion == "2":
+            try:
+                identificador = int(input("Introduce el ID del servidor: "))
+                encontrado = buscar_por_id(servidores, identificador)
+                if encontrado is None:
+                   print("No existe un servidor con ese ID")
+                else:
+                   mostrar_inventario(servidores)
+            except ValueError:
+                print("El ID tiene que ser un numero")
+        
+        elif opcion == "3":
+            rol = input("Introduce un rol: ")
+            filtrados = filtrar_por_rol(servidores, rol)
+            mostrar_inventario(filtrados)
+        
+        elif opcion == "4":
+            mostrar_resumen(servidores)
+            print(f"Servicios inactivos (en encendidos): {contar_servicios_inactivos(servidores)}")
+
+        elif opcion == "5":
+            try:
+                identificador = int(input("Introduce el ID del servidor: "))
+                encontrado = buscar_por_id(servidores, identificador)
+                if encontrado is None:
+                    print("No existe un servidor con ese ID.")
+                else:
+                    mostrar_servicios(encontrado)
+            except ValueError:
+                print("Entrada inválida: el ID debe ser un número entero.")
+
+        elif opcion == "6":
+            try:
+                identificador = int(input("Introduce el ID del servidor: "))
+                nuevo_estado = input("Nuevo estado (encendido/apagado): ")
+                cambiar_estado(servidores, identificador, nuevo_estado)
+                print("Estado del servidor actualizado correctamente.")
+            except ValueError as error:
+                print(f"Error: {error}")
+
+        elif opcion == "7":
+            try:
+                identificador = int(input("Introduce el ID del servidor: "))
+                nombre_servicio = input("Nombre del servicio (ej. ssh, nginx, rsync): ")
+                nuevo_estado = input("Nuevo estado (activo/inactivo): ")
+                cambiar_servicio(servidores, identificador, nombre_servicio, nuevo_estado)
+                print("Estado del servicio actualizado correctamente.")
+            except ValueError as error:
+                print(f"Error: {error}")
+
+        elif opcion == "0":
+            print("Saliendo... Recuerda que los cambios no se conservan tras reiniciar el script.")
+            break
+
+        else:
+            print("Opción no válida. Por favor, elige un número del 0 al 7.")
+
+
+if __name__ == "__main__":
+    ejecutar_menu(SERVIDORES)
